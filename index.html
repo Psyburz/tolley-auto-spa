@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tolley Auto Spa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --black: #050505;
+      --yellow: #ffd000;
+      --white: #ffffff;
+      --gray: #1a1a1a;
+      --accent: #ffea70;
+      --danger: #ff4b4b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--yellow);
+      text-decoration: none;
+    }
+
+    header {
+      background: linear-gradient(90deg, #000000, #111111);
+      border-bottom: 1px solid #333;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-wrap img {
+      height: 52px;
+      width: auto;
+    }
+
+    .logo-text-main {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      color: #ccc;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    nav a:hover,
+    nav a.active {
+      border-color: var(--yellow);
+      background: rgba(255, 208, 0, 0.08);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 2rem;
+      padding: 3rem 1.5rem 2rem;
+      border-bottom: 1px solid #222;
+    }
+
+    .hero-main-title {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-main-title span {
+      color: var(--yellow);
+    }
+
+    .hero-subtitle {
+      margin-top: 0.75rem;
+      color: #ddd;
+      max-width: 32rem;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .badge {
+      border-radius: 999px;
+      border: 1px solid #333;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ccc;
+    }
+
+    .badge.highlight {
+      border-color: var(--yellow);
+      color: var(--yellow);
+      background: rgba(255, 208, 0, 0.08);
+    }
+
+    .hero-cta {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.6rem 1.4rem;
+      font-size: 0.85rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      background: transparent;
+      color: var(--white);
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+    }
+
+    .btn-outline {
+      border-color: #444;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--yellow);
+      background: rgba(255, 208, 0, 0.08);
+    }
+
+    .hero-contact-card {
+      background: radial-gradient(circle at top left, #333 0, #111 45%, #000 100%);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid #333;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 360px;
+      margin-left: auto;
+    }
+
+    .hero-contact-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #aaa;
+    }
+
+    .hero-contact-main {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+
+    .hero-contact-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #ddd;
+    }
+
+    .hero-contact-label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.7rem;
+      color: #999;
+    }
+
+    main {
+      padding: 0 1.5rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 2.5rem 0 1.5rem;
+      border-bottom: 1px solid #222;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: #aaa;
+      max-width: 26rem;
+    }
+
+    /* Store */
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .product-card {
+      background: #101010;
+      border-radius: 0.9rem;
+      border: 1px solid #222;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      position: relative;
+    }
+
+    .product-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .product-price {
+      color: var(--yellow);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: #ccc;
+      line-height: 1.4;
+    }
+
+    .product-meta {
+      font-size: 0.75rem;
+      color: #888;
+      margin-top: 0.25rem;
+    }
+
+    .product-actions {
+      margin-top: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    .product-actions .btn {
+      padding: 0.35rem 0.8rem;
+    }
+
+    .btn-danger {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: rgba(255, 75, 75, 0.1);
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .gallery-item {
+      background: #101010;
+      border-radius: 0.75rem;
+      border: 1px solid #222;
+      padding: 0.75rem;
+      font-size: 0.8rem;
+      color: #ccc;
+    }
+
+    .gallery-item-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--yellow);
+    }
+
+    /* Contact */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .contact-card {
+      background: #101010;
+      border-radius: 0.9rem;
+      border: 1px solid #222;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: #ddd;
+    }
+
+    .contact-card h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.75rem;
+      color: var(--yellow);
+    }
+
+    .contact-row {
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #999;
+    }
+
+    .contact-value {
+      font-size: 0.9rem;
+    }
+
+    .contact-form label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+      color: #aaa;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      background: #050505;
+      border-radius: 0.5rem;
+      border: 1px solid #333;
+      padding: 0.5rem 0.6rem;
+      color: var(--white);
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--yellow);
+    }
+
+    /* Admin */
+    .admin-toggle {
+      font-size: 0.75rem;
+      color: #777;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .admin-panel {
+      margin-top: 1.5rem;
+      background: #050505;
+      border-radius: 0.9rem;
+      border: 1px solid #333;
+      padding: 1rem;
+      font-size: 0.8rem;
+      display: none;
+    }
+
+    .admin-panel.visible {
+      display: block;
+    }
+
+    .admin-panel h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.75rem;
+      color: var(--yellow);
+    }
+
+    .admin-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .admin-panel label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #aaa;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .admin-panel input,
+    .admin-panel textarea {
+      width: 100%;
+      background: #101010;
+      border-radius: 0.5rem;
+      border: 1px solid #333;
+      padding: 0.4rem 0.5rem;
+      color: var(--white);
+      font-size: 0.8rem;
+    }
+
+    .admin-panel textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .admin-panel .btn {
+      font-size: 0.75rem;
+      padding: 0.4rem 0.9rem;
+    }
+
+    .admin-login {
+      margin-top: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+
+    .admin-login input {
+      max-width: 160px;
+    }
+
+    .admin-note {
+      font-size: 0.7rem;
+      color: #777;
+      margin-top: 0.5rem;
+    }
+
+    footer {
+      border-top: 1px solid #222;
+      padding: 1rem 1.5rem 1.5rem;
+      font-size: 0.75rem;
+      color: #777;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-contact-card {
+        margin: 0;
+      }
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-wrap">
+      <!-- Replace logo.png with your actual logo file name -->
+      <img src="logo.png" alt="Tolley Auto Spa logo" />
+      <div>
+        <div class="logo-text-main">Tolley Auto Spa</div>
+        <div class="logo-text-sub">Mobile Detailing • Arizona</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#store" class="active">Store</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="hero-main-title">
+        Tolley <span>Auto Spa</span>
+      </div>
+      <p class="hero-subtitle" id="heroSubtitle">
+        Precision mobile detailing for daily drivers, weekend toys, and workhorses—brought directly to your driveway.
+      </p>
+      <div class="hero-badges">
+        <div class="badge highlight">Mobile Detailing</div>
+        <div class="badge">Interior • Exterior • Protection</div>
+        <div class="badge">Coolidge • East Valley</div>
+      </div>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="scrollToSection('contact')">
+          Book a Detail
+        </button>
+        <button class="btn btn-outline" onclick="scrollToSection('store')">
+          View Packages
+        </button>
+        <span style="font-size:0.8rem;color:#aaa;">Call or text: <strong>480-295-6311</strong></span>
+      </div>
+    </div>
+    <div class="hero-contact-card">
+      <div class="hero-contact-title">Owner</div>
+      <div class="hero-contact-main">Ben Tolley</div>
+      <div class="hero-contact-row">
+        <div>
+          <div class="hero-contact-label">Phone</div>
+          <div>480-295-6311</div>
+        </div>
+        <div>
+          <div class="hero-contact-label">Service</div>
+          <div>Mobile Auto Detailing</div>
+        </div>
+      </div>
+      <div class="hero-contact-row">
+        <div>
+          <div class="hero-contact-label">Base</div>
+          <div>Coolidge, AZ</div>
+        </div>
+        <div>
+          <div class="hero-contact-label">Hours</div>
+          <div>By appointment</div>
+        </div>
+      </div>
+      <div style="margin-top:0.75rem;font-size:0.8rem;color:#ccc;">
+        Clean, protected, and dialed-in—without leaving your driveway.
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- STORE -->
+    <section id="store">
+      <div class="section-header">
+        <div class="section-title">Detailing Packages</div>
+        <div class="section-subtitle">
+          Choose from curated packages or customize on-site. All pricing can be edited in the admin panel.
+        </div>
+      </div>
+
+      <div class="store-grid" id="storeGrid"></div>
+
+      <div style="margin-top:1rem;">
+        <span class="admin-toggle" onclick="toggleAdminPanel()">Admin / Edit Site</span>
+      </div>
+
+      <div class="admin-panel" id="adminPanel">
+        <h3>Site Admin</h3>
+
+        <div class="admin-login" id="adminLogin">
+          <span>Password:</span>
+          <input type="password" id="adminPassword" placeholder="Enter admin password" />
+          <button class="btn btn-outline" onclick="adminLogin()">Unlock</button>
+          <span id="adminLoginStatus" style="color:#ff4b4b;"></span>
+        </div>
+
+        <div id="adminContent" style="display:none;">
+          <!-- Hero text -->
+          <div style="margin-top:1rem;">
+            <h4 style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.5rem;">Hero Text</h4>
+            <label for="heroSubtitleInput">Subtitle</label>
+            <textarea id="heroSubtitleInput"></textarea>
+            <button class="btn btn-primary" onclick="saveHero()">Save Hero Text</button>
+          </div>
+
+          <!-- Products -->
+          <div style="margin-top:1.5rem;">
+            <h4 style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.5rem;">Products / Packages</h4>
+            <div class="admin-row">
+              <div>
+                <label for="productName">Name</label>
+                <input id="productName" placeholder="Express Wash" />
+              </div>
+              <div>
+                <label for="productPrice">Price</label>
+                <input id="productPrice" placeholder="89" />
+              </div>
+              <div>
+                <label for="productDuration">Duration</label>
+                <input id="productDuration" placeholder="2–3 hours" />
+              </div>
+            </div>
+            <label for="productDesc">Description</label>
+            <textarea id="productDesc" placeholder="Quick exterior wash, wheels, windows, and basic interior vacuum."></textarea>
+            <button class="btn btn-primary" onclick="addOrUpdateProduct()">Add / Update Product</button>
+            <button class="btn btn-outline" onclick="clearProductForm()">Clear Form</button>
+            <div class="admin-note">
+              To edit an existing product, click "Edit" on the card, adjust fields, then click "Add / Update Product".
+            </div>
+          </div>
+
+          <!-- Gallery -->
+          <div style="margin-top:1.5rem;">
+            <h4 style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.5rem;">Gallery Items</h4>
+            <div class="admin-row">
+              <div>
+                <label for="galleryTitle">Title</label>
+                <input id="galleryTitle" placeholder="Before & After - Work Truck" />
+              </div>
+            </div>
+            <label for="galleryDesc">Description / Notes</label>
+            <textarea id="galleryDesc" placeholder="Deep interior clean, stain removal, and exterior decontamination."></textarea>
+            <button class="btn btn-primary" onclick="addGalleryItem()">Add Gallery Item</button>
+          </div>
+
+          <!-- Export / Import -->
+          <div style="margin-top:1.5rem;">
+            <h4 style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.5rem;">Backup / Local Editing</h4>
+            <button class="btn btn-outline" onclick="exportSiteData()">Download Site Data (JSON)</button>
+            <div class="admin-note">
+              You can download the JSON, edit it locally, then paste it back into the code or build a simple loader.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="section-header">
+        <div class="section-title">Gallery</div>
+        <div class="section-subtitle">
+          A few snapshots of the kind of transformation you can expect. Replace or expand these in the admin panel.
+        </div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-header">
+        <div class="section-title">Contact & Booking</div>
+        <div class="section-subtitle">
+          Reach out for availability, custom quotes, or fleet work. Response is typically within the same day.
+        </div>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-card">
+          <h3>Direct Contact</h3>
+          <div class="contact-row">
+            <div class="contact-label">Owner</div>
+            <div class="contact-value">Ben Tolley</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">480-295-6311</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">Service Area</div>
+            <div class="contact-value">Coolidge & surrounding East Valley, AZ</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">Hours</div>
+            <div class="contact-value">By appointment • Flexible scheduling</div>
+          </div>
+          <div style="margin-top:0.75rem;font-size:0.8rem;color:#ccc;">
+            Call or text with your vehicle type, location, and what you’d like done. We’ll dial in the right package.
+          </div>
+        </div>
+
+        <div class="contact-card contact-form">
+          <h3>Quick Inquiry</h3>
+          <form onsubmit="event.preventDefault(); alert('This is a static demo form. Hook it to email or a backend when ready.');">
+            <label for="contactName">Name</label>
+            <input id="contactName" placeholder="Your name" required />
+
+            <label for="contactPhone">Phone</label>
+            <input id="contactPhone" placeholder="Best number to reach you" required />
+
+            <label for="contactMessage">Vehicle & Services</label>
+            <textarea id="contactMessage" placeholder="Year, make, model, and what you’d like done."></textarea>
+
+            <button class="btn btn-primary" type="submit">Send Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> Tolley Auto Spa • Mobile Detailing</div>
+    <div>Owner: Ben Tolley • Phone: 480-295-6311</div>
+  </footer>
+
+  <script>
+    // Simple in-page "CMS" data
+    const defaultSiteData = {
+      heroSubtitle:
+        "Precision mobile detailing for daily drivers, weekend toys, and workhorses—brought directly to your driveway.",
+      products: [
+        {
+          id: "express-wash",
+          name: "Express Exterior Wash",
+          price: 89,
+          duration: "1–1.5 hours",
+          description:
+            "Foam wash, wheels and tires, windows, and quick interior vacuum. Perfect for maintenance between full details."
+        },
+        {
+          id: "full-detail",
+          name: "Full Interior & Exterior Detail",
+          price: 229,
+          duration: "3–4 hours",
+          description:
+            "Thorough interior vacuum and wipe-down, plastics and vinyl dressed, exterior wash, clay, and sealant for a deep reset."
+        },
+        {
+          id: "workhorse",
+          name: "Workhorse / Fleet Deep Clean",
+          price: 299,
+          duration: "4–5 hours",
+          description:
+            "Designed for trucks, work rigs, and heavily used vehicles. Deep interior extraction, stain removal, and exterior decontamination."
+        }
+      ],
+      gallery: [
+        {
+          title: "Daily Driver Refresh",
+          description: "Full interior reset and exterior protection for a commuter that sees heavy weekly mileage."
+        },
+        {
+          title: "Work Truck Turnaround",
+          description: "Mud, dust, and jobsite grime removed—interior plastics restored and seats extracted."
+        },
+        {
+          title: "Weekend Toy",
+          description: "Paint decontamination and protection for a garage-kept car that still gets driven hard."
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "tas_site_data_v1";
+    let siteData = loadSiteData();
+    let editingProductId = null;
+    let adminUnlocked = false;
+    const ADMIN_PASSWORD = "detail!"; // change this to whatever you want
+
+    function loadSiteData() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          return JSON.parse(stored);
+        }
+      } catch (e) {
+        console.warn("Failed to parse stored site data, using defaults.", e);
+      }
+      return JSON.parse(JSON.stringify(defaultSiteData));
+    }
+
+    function saveSiteData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+      renderSite();
+    }
+
+    function renderSite() {
+      // Hero
+      document.getElementById("heroSubtitle").textContent = siteData.heroSubtitle;
+      document.getElementById("heroSubtitleInput").value = siteData.heroSubtitle;
+
+      // Products
+      const storeGrid = document.getElementById("storeGrid");
+      storeGrid.innerHTML = "";
+      siteData.products.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-name">${p.name}</div>
+          <div class="product-price">$${p.price}</div>
+          <div class="product-desc">${p.description}</div>
+          <div class="product-meta">Approx. duration: ${p.duration || "N/A"}</div>
+          <div class="product-actions">
+            <button class="btn btn-outline" onclick="editProduct('${p.id}')">Edit</button>
+            <button class="btn btn-danger" onclick="deleteProduct('${p.id}')">Delete</button>
+          </div>
+        `;
+        storeGrid.appendChild(card);
+      });
+
+      // Gallery
+      const galleryGrid = document.getElementById("galleryGrid");
+      galleryGrid.innerHTML = "";
+      siteData.gallery.forEach((g) => {
+        const item = document.createElement("div");
+        item.className = "gallery-item";
+        item.innerHTML = `
+          <div class="gallery-item-title">${g.title}</div>
+          <div>${g.description}</div>
+        `;
+        galleryGrid.appendChild(item);
+      });
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+      document.querySelectorAll("nav a").forEach((a) => {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+      });
+    }
+
+    function toggleAdminPanel() {
+      const panel = document.getElementById("adminPanel");
+      panel.classList.toggle("visible");
+    }
+
+    function adminLogin() {
+      const input = document.getElementById("adminPassword");
+      const status = document.getElementById("adminLoginStatus");
+      if (input.value === ADMIN_PASSWORD) {
+        adminUnlocked = true;
+        document.getElementById("adminLogin").style.display = "none";
+        document.getElementById("adminContent").style.display = "block";
+        status.textContent = "";
+      } else {
+        status.textContent = "Incorrect password";
+      }
+    }
+
+    function saveHero() {
+      if (!adminUnlocked) return;
+      const val = document.getElementById("heroSubtitleInput").value.trim();
+      if (val) {
+        siteData.heroSubtitle = val;
+        saveSiteData();
+      }
+    }
+
+    function clearProductForm() {
+      editingProductId = null;
+      document.getElementById("productName").value = "";
+      document.getElementById("productPrice").value = "";
+      document.getElementById("productDuration").value = "";
+      document.getElementById("productDesc").value = "";
+    }
+
+    function addOrUpdateProduct() {
+      if (!adminUnlocked) return;
+      const name = document.getElementById("productName").value.trim();
+      const price = parseFloat(document.getElementById("productPrice").value.trim());
+      const duration = document.getElementById("productDuration").value.trim();
+      const desc = document.getElementById("productDesc").value.trim();
+
+      if (!name || isNaN(price)) {
+        alert("Please provide at least a name and numeric price.");
+        return;
+      }
+
+      if (editingProductId) {
+        const idx = siteData.products.findIndex((p) => p.id === editingProductId);
+        if (idx !== -1) {
+          siteData.products[idx] = {
+            ...siteData.products[idx],
+            name,
+            price,
+            duration,
+            description: desc
+          };
+        }
+      } else {
+        const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now();
+        siteData.products.push({
+          id,
+          name,
+          price,
+          duration,
+          description: desc
+        });
+      }
+
+      editingProductId = null;
+      saveSiteData();
+      clearProductForm();
+    }
+
+    function editProduct(id) {
+      if (!adminUnlocked) {
+        alert("Unlock admin mode to edit products.");
+        return;
+      }
+      const p = siteData.products.find((x) => x.id === id);
+      if (!p) return;
+      editingProductId = id;
+      document.getElementById("productName").value = p.name;
+      document.getElementById("productPrice").value = p.price;
+      document.getElementById("productDuration").value = p.duration || "";
+      document.getElementById("productDesc").value = p.description || "";
+      document.getElementById("adminPanel").classList.add("visible");
+      document.getElementById("adminContent").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function deleteProduct(id) {
+      if (!adminUnlocked) {
+        alert("Unlock admin mode to delete products.");
+        return;
+      }
+      if (!confirm("Delete this product?")) return;
+      siteData.products = siteData.products.filter((p) => p.id !== id);
+      saveSiteData();
+    }
+
+    function addGalleryItem() {
+      if (!adminUnlocked) return;
+      const title = document.getElementById("galleryTitle").value.trim();
+      const desc = document.getElementById("galleryDesc").value.trim();
+      if (!title) {
+        alert("Gallery item needs a title.");
+        return;
+      }
+      siteData.gallery.push({ title, description: desc });
+      saveSiteData();
+      document.getElementById("galleryTitle").value = "";
+      document.getElementById("galleryDesc").value = "";
+    }
+
+    function exportSiteData() {
+      const dataStr = JSON.stringify(siteData, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tolley-auto-spa-site-data.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderSite();
+  </script>
+</body>
+</html>
